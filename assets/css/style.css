@@ -185,6 +185,14 @@ a { color: inherit; text-decoration: none; }
   transition: opacity .2s var(--ease);
 }
 .lens.is-on { opacity: 1; }
+
+/* Protezione leggera: niente trascinamento né menu "pressione lunga" sulle opere */
+.work img, .lightbox img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
 .work button.lens-on { cursor: none; }
 .work button.lens-on img { opacity: 1; }
 

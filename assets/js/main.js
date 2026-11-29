@@ -188,6 +188,15 @@
     document.addEventListener("click", hideLens);
   }
 
+  /* 3c. Protezione leggera delle opere ----------------------- */
+  // Niente menu "Salva immagine" né trascinamento sulle opere (galleria e lightbox).
+  // Non impedisce screenshot: è solo un deterrente.
+  var isArtwork = function (el) {
+    return el && el.tagName === "IMG" && el.closest(".work, .lightbox");
+  };
+  document.addEventListener("contextmenu", function (e) { if (isArtwork(e.target)) e.preventDefault(); });
+  document.addEventListener("dragstart", function (e) { if (isArtwork(e.target)) e.preventDefault(); });
+
   /* 4. Modulo contatti -------------------------------------- */
   // I messaggi arrivano nella casella dell'artista tramite Web3Forms (servizio gratuito).
   // Senza JavaScript il modulo funziona lo stesso (pagina di conferma di Web3Forms).
