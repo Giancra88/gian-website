@@ -137,6 +137,57 @@
     });
   }
 
+  /* 3b. Lente d'ingrandimento -------------------------------- */
+  // Solo nelle gallerie con data-lens e solo con mouse (non su touch).
+  // Il cerchio usa la stessa immagine già caricata: nessun download in più.
+  var lensGallery = document.querySelector(".gallery[data-lens]");
+  if (lensGallery && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var ZOOM = parseFloat(lensGallery.getAttribute("data-lens")) || 2;
+    var lens = document.createElement("div");
+    lens.className = "lens";
+    lens.setAttribute("aria-hidden", "true");
+    document.body.appendChild(lens);
+    var lensSrc = "";
+    var activeBtn = null;
+
+    var hideLens = function () {
+      lens.classList.remove("is-on");
+      if (activeBtn) activeBtn.classList.remove("lens-on");
+      activeBtn = null;
+    };
+
+    // Area reale del disegno dentro l'<img> (object-fit: contain può lasciare margini)
+    var contentRect = function (img) {
+      var r = img.getBoundingClientRect();
+      var nw = img.naturalWidth, nh = img.naturalHeight;
+      if (!nw || !nh) return r;
+      var s = Math.min(r.width / nw, r.height / nh);
+      var w = nw * s, h = nh * s;
+      return { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h };
+    };
+
+    lensGallery.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      var img = e.target.closest(".work img");
+      if (!img) { hideLens(); return; }
+      var c = contentRect(img);
+      var x = e.clientX - c.left, y = e.clientY - c.top;
+      if (x < 0 || y < 0 || x > c.width || y > c.height) { hideLens(); return; }
+      var src = img.currentSrc || img.src;
+      if (src !== lensSrc) { lens.style.backgroundImage = 'url("' + src + '")'; lensSrc = src; }
+      var r = lens.offsetWidth / 2;
+      lens.style.backgroundSize = (c.width * ZOOM) + "px " + (c.height * ZOOM) + "px";
+      lens.style.backgroundPosition = (r - x * ZOOM) + "px " + (r - y * ZOOM) + "px";
+      lens.style.transform = "translate(" + (e.clientX - r) + "px," + (e.clientY - r) + "px)";
+      var btn = img.closest("button");
+      if (btn !== activeBtn) { hideLens(); activeBtn = btn; btn.classList.add("lens-on"); }
+      lens.classList.add("is-on");
+    });
+    lensGallery.addEventListener("pointerleave", hideLens);
+    window.addEventListener("scroll", hideLens, { passive: true });
+    document.addEventListener("click", hideLens);
+  }
+
   /* 4. Modulo contatti -------------------------------------- */
   // I messaggi arrivano nella casella dell'artista tramite Web3Forms (servizio gratuito).
   // Senza JavaScript il modulo funziona lo stesso (pagina di conferma di Web3Forms).
