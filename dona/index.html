@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!--
+  RIMANDO DEL QR CODE: gianlucacraca.com/dona → pagina di donazione di EMERGENCY
+
+  COME CAMBIARE LA DESTINAZIONE IN FUTURO
+  Il link di EMERGENCY è scritto in questo file in DUE punti, segnati con "DESTINAZIONE":
+    1. nella riga <meta http-equiv="refresh" …>, dopo "url=";
+    2. nella riga <a id="dest" href="…">, dentro href.
+  Sostituisci il vecchio link con il nuovo in entrambi i punti, salva e pubblica.
+  Lo script non va toccato: legge il link da solo dal punto 2.
+  Non spostare né rinominare questo file: l'indirizzo /dona è stampato nel QR code.
+-->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- DESTINAZIONE (1 di 2) -->
+<meta http-equiv="refresh" content="0; url=https://donazioni.emergency.it/vittime-guerra/?reserved_idc=26.REG.WEB.GAZAWAR00.434">
+<title>Dona a EMERGENCY</title>
+</head>
+<body>
+<p>Ti sto portando alla pagina di donazione di EMERGENCY. Se non succede, <!-- DESTINAZIONE (2 di 2) --><a id="dest" href="https://donazioni.emergency.it/vittime-guerra/?reserved_idc=26.REG.WEB.GAZAWAR00.434">clicca qui</a>.</p>
+<script>window.location.replace(document.getElementById("dest").href);</script>
+</body>
+</html>
