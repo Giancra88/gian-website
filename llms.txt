@@ -1,15 +1,15 @@
 # Gianluca Craca
 
-> Sito portfolio dell'artista Gianluca Craca. Disciplina dell'attenzione applicata alla materia: opere su carta nate dal contatto fisico con la materia, dalla ripetizione e dalla resistenza.
+> Sito portfolio dell'artista Gianluca Craca. Disciplina dell'attenzione applicata alla materia: opere stampate su carta che nascono dall'attenzione e dal contatto fisico con la materia.
 
 Five statements (home page): Attention is the starting point. Contact is the method. Matter is the field. The body is the measure. Form is what emerges.
 
 ## Pagine
 
 - [Home](https://gianlucacraca.com/): le cinque affermazioni che guidano la pratica dell'artista.
-- [Yatha](https://gianlucacraca.com/yatha.html): serie di opere — oil based ink on japanese paper, various sizes.
-- [Morphē](https://gianlucacraca.com/morphe.html): serie di opere — oil based ink on japanese paper, various sizes.
-- [Holon](https://gianlucacraca.com/holon.html): opere — oil based ink on paper collage.
+- [Yatha](https://gianlucacraca.com/yatha.html): serie aperta e in continua evoluzione, impressioni del mondo circostante — oil based ink on japanese paper, various sizes.
+- [Morphē](https://gianlucacraca.com/morphe.html): serie aperta e in continua evoluzione, forme circolari, radiali e organiche che diventano matrici in gesso, impresse su carta — oil based ink on japanese paper, various sizes.
+- [Holon](https://gianlucacraca.com/holon.html): opera unica, l'impressione di un'intera rotonda su diversi pezzi di carta, ricomposti in un collage di grande formato — oil based ink on paper collage.
 - [Bio](https://gianlucacraca.com/bio.html): testo sulla pratica dell'artista, email e modulo di contatto.
 
 ## Contatti
